@@ -1,0 +1,15 @@
+#include<Servo.h>
+Servo s1;
+int value;
+
+void setup() {
+  // put your setup code here, to run once:
+  pinMode(A0, INPUT);
+  s1.attach(3);
+  s1.write(0);
+}
+void loop() {
+ int val=analogRead(A0);
+ val=map(val,0,1023,0,180);
+ s1.write(val);
+}
